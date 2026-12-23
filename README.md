@@ -66,6 +66,27 @@ node --test tests/*.test.cjs
 | 폼 입력·제출 | 필드별 유효성 변경 | 오류 또는 확인 메시지 표시 |
 | 언어 선택 | 선택 언어 변경 | 해당 저장소 카드만 표시 |
 
+### 이벤트 연결 방식
+
+`addEventListener`를 사용하면 HTML에 이벤트 코드를 넣지 않고 한 요소에 여러 리스너를 연결할 수 있습니다. 기능별 코드가 `js/main.js`에 모여 있어 유지보수와 테스트가 쉽습니다. 언어 필터는 API 응답 후 생성되므로 부모 `filters`에 클릭 리스너 하나를 연결하고 `closest()`로 실제 버튼을 찾습니다.
+
+```js
+filters.addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-language]');
+  if (!button || !filters.contains(button)) return;
+  state.language = button.dataset.language;
+  // 버튼의 선택 상태와 프로젝트 목록을 갱신합니다.
+});
+```
+
+### 상태 객체를 사용하는 이유
+
+`state`는 테마, 메뉴 열림 여부, API 요청 상태, 저장소 목록과 선택 언어를 한곳에서 관리합니다. 이벤트가 상태를 바꾸고 렌더 함수가 그 값을 읽어 DOM을 갱신하므로 화면과 데이터가 어긋나는 일을 줄이고 다음 화면을 예측하기 쉽습니다. 예를 들어 테마 버튼은 `state.theme`을 바꾼 뒤 `renderTheme()`을 호출하며, 이 함수는 `data-theme`과 버튼의 접근성 상태를 갱신합니다. API는 `state.projects`를 loading, success, error로 바꾸고 `renderProjects()`를 호출합니다. 성공 응답에서 포크를 제외한 목록이 비어 있으면 빈 상태를 표시합니다.
+
+### 모바일 우선 설계 이유
+
+기본 CSS는 좁은 화면의 한 열 배치와 접힌 메뉴를 기준으로 합니다. 작은 화면에서 콘텐츠와 조작 버튼의 공간을 먼저 확보하고, 넓어질 때 필요한 배치만 미디어 쿼리로 추가하면 작은 화면의 예외 규칙이 줄어듭니다. 768px부터 메뉴와 소개·문의 영역을 가로로 배치하고, 1024px부터 데스크톱 여백과 카드 간격을 늘립니다. 프로젝트 카드는 Grid의 `auto-fit/minmax`로 화면 폭에 맞춰 열 수를 조절합니다.
+
 ## 배포
 
 GitHub 저장소 Settings → Pages → Build and deployment의 Source를 **GitHub Actions**로 설정합니다. `main`에 push하면 워크플로가 테스트 후 Pages에 배포합니다. 저장소의 Actions에서 배포 결과를 확인할 수 있습니다.
