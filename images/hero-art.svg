@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="480" viewBox="0 0 560 480" role="img" aria-labelledby="title desc">
+  <title id="title">Web study, form 01</title>
+  <desc id="desc">A layered orange geometric structure over a dark drafting grid.</desc>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="#a4c0ab" stroke-opacity=".14" stroke-width="1"/>
+    </pattern>
+    <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V7" stroke="#f9a180" stroke-opacity=".38" stroke-width="2"/>
+    </pattern>
+    <linearGradient id="bg" x2="1" y2="1">
+      <stop stop-color="#2c493c"/><stop offset="1" stop-color="#172b26"/>
+    </linearGradient>
+    <linearGradient id="top" x2="1" y2="1">
+      <stop stop-color="#ffae76"/><stop offset="1" stop-color="#f06a39"/>
+    </linearGradient>
+    <linearGradient id="side" x2="1" y2="1">
+      <stop stop-color="#e4532d"/><stop offset="1" stop-color="#a73020"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h560v480H0z"/>
+  <path fill="url(#grid)" d="M0 0h560v480H0z"/>
+  <g fill="none" stroke="#a8bba5" stroke-opacity=".4" stroke-width="1">
+    <path d="M24 46V24h22m468 0h22v22M24 434v22h22m468 0h22v-22"/>
+    <circle cx="280" cy="238" r="174" stroke-dasharray="3 8"/>
+    <ellipse cx="280" cy="238" rx="235" ry="95" transform="rotate(-24 280 238)"/>
+    <path d="M55 238h450M280 53v370" stroke-dasharray="4 8"/>
+  </g>
+  <g fill="#c5d2ba" font-family="monospace" font-size="10" letter-spacing="2">
+    <text x="35" y="51">STUDY / 01</text><text x="444" y="439">AXIS 03</text>
+  </g>
+  <path d="m94 329 186-97 186 97-186 99z" fill="#10231c" opacity=".55"/>
+  <path d="m104 312 176-92 176 92-176 95z" fill="#58725d" stroke="#a3b49a" stroke-width="1.5"/>
+  <path d="m104 312 176 95v15l-176-95z" fill="#344d3c"/>
+  <path d="m280 407 176-95v15l-176 95z" fill="#243c31"/>
+  <g stroke="#263e31" stroke-width="2" stroke-linejoin="round">
+    <path d="m150 270 130-68 130 68-130 71z" fill="#f79559"/>
+    <path d="m150 270 130 71v42l-130-71z" fill="#e15a32"/>
+    <path d="m280 341 130-71v42l-130 71z" fill="url(#side)"/>
+    <path d="m150 270 130-68 130 68-130 71z" fill="none"/>
+    <path d="m162 228 118-63 118 63-118 64z" fill="#ffd19a"/>
+    <path d="m162 228 118 64v32l-118-64z" fill="#f78243"/>
+    <path d="m280 292 118-64v32l-118 64z" fill="#c74328"/>
+    <path d="m183 172 97-52 97 52-97 53z" fill="url(#top)"/>
+    <path d="m183 172 97 53v60l-97-53z" fill="#f1763c"/>
+    <path d="m280 225 97-53v60l-97 53z" fill="url(#side)"/>
+    <path d="m183 172 97-52 97 52-97 53z" fill="none"/>
+  </g>
+  <path d="m289 235 77-42v27l-77 42z" fill="url(#hatch)"/>
+  <g fill="none" stroke="#ffdfad" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m216 202 11 14-11 2m32-2 12 14-12 2"/>
+  </g>
+  <g fill="#ffb37b">
+    <circle cx="109" cy="157" r="3"/><circle cx="449" cy="118" r="3"/><circle cx="452" cy="334" r="3"/>
+  </g>
+  <g stroke="#d5dec3" stroke-opacity=".7" stroke-width="1.5">
+    <path d="M105 157h-21m25-4v-17m340-22v-17m4 21h18M452 338v17m4-21h18"/>
+  </g>
+</svg>
