@@ -1,6 +1,8 @@
 const $ = (selector) => document.querySelector(selector);
 const $$ = (selector) => document.querySelectorAll(selector);
 const { escapeHTML, safeGitHubURL, validateField, languageOf, filterRepositories } = PortfolioUtils;
+// 상태를 한곳에 모아 이벤트와 렌더 함수가 같은 값을 읽도록 한다.
+// 상태 변경 뒤 렌더 함수를 호출하면 DOM과 접근성 속성을 함께 갱신할 수 있다.
 const state = { theme: 'light', menuOpen: false, projects: 'loading', repos: [], language: '전체' };
 const root = document.documentElement;
 const themeButton = $('#theme-toggle');
@@ -141,6 +143,8 @@ const renderFilters = () => {
     `<button type="button" class="filter" aria-pressed="${language === state.language}" data-language="${escapeHTML(language)}">${escapeHTML(language)}</button>`
   ).join('');
 };
+// addEventListener는 HTML과 동작을 분리하고 기존 리스너를 덮어쓰지 않는다.
+// 동적 버튼은 부모에서 클릭을 받아 처리해 버튼마다 리스너를 다시 붙이지 않는다.
 filters.addEventListener('click', (event) => {
   const button = event.target.closest('button[data-language]');
   if (!button || !filters.contains(button)) return;

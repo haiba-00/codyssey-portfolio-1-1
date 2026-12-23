@@ -1,3 +1,4 @@
+/* 모바일 퍼스트 기본값은 좁은 화면의 공간을 확보하고 큰 화면의 규칙만 추가한다. */
 :root {
   color-scheme: light;
   --paper: #f8f5ed;
@@ -145,6 +146,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 .6rem; }
 .js-ready .reveal { opacity: 0; transform: translateY(16px); transition: opacity .45s, transform .45s; }
 .js-ready .reveal.visible { opacity: 1; transform: none; }
 
+/* 768px부터 메뉴와 본문을 가로로 배치한다. */
 @media (min-width: 768px) {
   :root { --space: 2rem; }
   .nav-links { display: flex; position: static; padding: 0; border: 0; background: none; box-shadow: none; }
@@ -156,6 +158,7 @@ h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin: 0 0 .6rem; }
   .skills-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .contact-layout { grid-template-columns: .8fr 1.2fr; align-items: start; }
 }
+/* 1024px부터 데스크톱 여백과 카드 내부 간격을 늘린다. */
 @media (min-width: 1024px) {
   :root { --space: 3rem; }
   .nav { min-height: 82px; }
